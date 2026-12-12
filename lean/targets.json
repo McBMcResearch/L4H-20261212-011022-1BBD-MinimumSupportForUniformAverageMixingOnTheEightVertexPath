@@ -24,6 +24,30 @@
           "value": "精确最小值刻画了八顶点路径上为所有有序顶点对同时实现均匀平均混合所必需的最少观测时刻数。"
         }
       },
+      "review": {
+        "boundary_cases": "The time domain includes zero and negative times. Feasible supports are nonempty, contain each time at most once, and must average the diagonal entries as well.",
+        "correspondence": {
+          "conclusion": "One natural cardinality must be attained by a feasible law. The same number is a lower bound on every feasible support size.",
+          "correspondence": "A finite set and a weight function describe the atomic law. The finite sums and the universal quantifier over ordered pairs express the paper’s matrix average entrywise.",
+          "definitions": "The fixed path has eight consecutive vertices, with entrywise mixing defined by the squared modulus of the corresponding entry of the complex walk exponential.",
+          "hypotheses": "An admissible time law has a nonempty finite set of real times, positive weights on that set, total mass one, and uniform averaged entries from the same weights.",
+          "reviewer": "site-review-18HSL-VyLQ2s7k0DldXoNHZDnEuMF5hJi1nmD9Lie3Q",
+          "scope": "The target covers the exact minimum for this fixed path. The manuscript requires a concrete value in the answer, and the Lean proposition checks attainment and the universal bound for the same candidate.",
+          "source_statement": "Viren’s Section Seven asks for the minimum support size on the path with eight vertices in the first half of the second item."
+        },
+        "dependencies": "The formal target imports Mathlib. The paper’s definitions explain the walk and the averaging, and its finite-certificate theorem documents feasibility.",
+        "domains": "Times and weights are real, the walk matrix entries live in the complex numbers, vertex labels run from zero to seven, and support cardinality is a natural number.",
+        "evidence": {
+          "audit_sha256": "e54b64f75c829df6c1bec132e2357e77e9c45ff39e2c43058e71a5050b9385f5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "685b66180bf5b52554bfe85e81ea96aabcd19fdcd74fed533dd85f8fcf117781"
+        },
+        "nonvacuity": "The paper constructs an admissible seventeen-time law. Attainment in the target requires a feasible law at the specified candidate, and the second conjunct tests minimality.",
+        "preparer": "site-publication-495f0c0658a10d6dded9ac323a401c53aa96711b",
+        "reviewer": "site-review-18HSL-VyLQ2s7k0DldXoNHZDnEuMF5hJi1nmD9Lie3Q",
+        "source_sha256": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874",
+        "target_digest": "3ff2b23ce12ba7b804854ec2ab5b884b907bdd0b5672b32b646b04f67c37137d"
+      },
       "source": {
         "authors": [
           "Shourya Viren"
@@ -34,7 +58,7 @@
         "revision": "495f0c0658a10d6dded9ac323a401c53aa96711b",
         "sha256": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3ff2b23ce12ba7b804854ec2ab5b884b907bdd0b5672b32b646b04f67c37137d"
     }
   }
