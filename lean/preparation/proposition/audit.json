@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The labels zero and seven have only one neighbor each. Equal labels and the pair of endpoints have no edge.",
+      "clause": "path",
+      "conclusion": "The adjacency test yields exactly the path matrix used by the continuous-time walk.",
+      "definitions": "Fin eight contains exactly the labels from zero through seven, and the complex matrix is one exactly on consecutive labels.",
+      "dependencies": "The declaration uses the finite type and matrix construction from Mathlib.",
+      "hypotheses": "The graph is the fixed eight-vertex path. An edge is required in either order whenever the labels differ by one.",
+      "nonvacuity": "The vertex set has eight elements, and the adjacency test holds for the ordered labels zero and one.",
+      "quantifiers": "Both vertex variables range independently over the eight consecutive labels.",
+      "scope_and_credit": "The paper specializes its path convention to modulus nine. The frozen text simply numbers the same eight vertices starting at zero.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the exponential is the identity. The real time range includes both signs as stated in the paper.",
+      "clause": "mixing-entry",
+      "conclusion": "The real entry used in the weighted sum is the square of the modulus of the corresponding walk entry.",
+      "definitions": "The complex scalar is the time times the imaginary unit. The matrix is exponentiated before its entry is taken, and the squared complex modulus is then evaluated.",
+      "dependencies": "The implementation uses the Mathlib matrix exponential and Complex.normSq for the squared complex modulus.",
+      "hypotheses": "The adjacency matrix is real-valued inside the complex matrices. The time argument may be any real number.",
+      "nonvacuity": "The expression defines a mixing matrix for each real time without introducing any separate existence hypothesis.",
+      "quantifiers": "At each real support time, the entry is evaluated for the ordered pair in the enclosing universal quantifier.",
+      "scope_and_credit": "The mixing convention agrees with Viren’s first equation and the standard continuous-time walk introduced there.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An empty set is excluded. A zero or negative time can be a member, and duplicates cannot increase the support count.",
+      "clause": "support",
+      "conclusion": "The Lean predicate considers exactly nonempty finite real supports subject to the further weight and mixing requirements.",
+      "definitions": "A finite set of reals represents the support, so distinct observation times are counted once.",
+      "dependencies": "Mathlib supplies Finset, its nonemptiness predicate, and the real number type.",
+      "hypotheses": "The set is nonempty and its members are real. The source allows time zero and does not impose rationality.",
+      "nonvacuity": "Viren’s certificate supplies a nonempty finite support of distinct real times with compatible positive masses.",
+      "quantifiers": "Each admissible law brings its own finite support and a real weight function on the time domain.",
+      "scope_and_credit": "The finite support restriction is the one used by the author’s cardinality question and by the finite-certificate discussion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A zero weight at a listed time fails admissibility. Values of the weight function outside the support do not affect the law.",
+      "clause": "probability-weights",
+      "conclusion": "Positive real weights totaling one give a probability law with exactly the stated support.",
+      "definitions": "The set and weight function encode the atomic measure whose point mass at each support time equals that weight.",
+      "dependencies": "Finite real sums and comparisons represent all conditions on the finitely supported probability law.",
+      "hypotheses": "The support is already finite and nonempty. Only its members contribute to positivity and normalization.",
+      "nonvacuity": "The exact weights of Viren’s printed certificate are positive and sum to one.",
+      "quantifiers": "The weight is strictly positive for every member of the single support, and normalization sums over that entire support.",
+      "scope_and_credit": "Viren uses weighted point masses and total mass one in Proposition Three dot Five and Theorem One dot One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal quantifier includes the diagonal and both orders of each pair of different vertices.",
+      "clause": "uniform-average",
+      "conclusion": "Each averaged entry equals the real number one eighth, the entry of the uniform all-ones matrix scaled by the vertex count.",
+      "definitions": "Integration against the finite atomic law gives the displayed sum of the mixing entries multiplied by their weights.",
+      "dependencies": "Finite sums, the complex squared modulus and the matrix exponential provide the entrywise formulation.",
+      "hypotheses": "The predicate uses the same normalized law for every entry of the eight-by-eight matrix.",
+      "nonvacuity": "Theorem One dot One establishes an actual law satisfying the uniform average condition on this path.",
+      "quantifiers": "One choice of support and weights precedes the quantifier over all ordered pairs, including pairs with equal endpoints.",
+      "scope_and_credit": "The uniformity requirement is the finite-support instance of Viren’s second and third equations, for the eight-vertex path.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A size of zero cannot be attained because feasibility requires a nonempty support.",
+      "clause": "attainment",
+      "conclusion": "Its support cardinality equals the candidate. A submitted answer must identify the candidate concretely as requested in the manuscript.",
+      "definitions": "Finset cardinality counts the distinct real times and is naturally a nonnegative integer.",
+      "dependencies": "The obligation uses the local feasible predicate and Mathlib finite set cardinality.",
+      "hypotheses": "The witness bears the complete feasible predicate, including uniformity for all ordered pairs.",
+      "nonvacuity": "The paper provides a feasible law. A proof answering the author’s question must give a law attaining the specific claimed size.",
+      "quantifiers": "There exists one natural candidate, with an existentially quantified feasible support and weight function witnessing attainment.",
+      "scope_and_credit": "This is the attainability half of Viren’s minimum-size question. Existing seventeen-time and sixteen-time bounds give background.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Supports of the candidate size are allowed by weak inequality. Empty or otherwise infeasible supports are outside the comparison.",
+      "clause": "lower-bound",
+      "conclusion": "Every feasible support has cardinality at least the candidate, which rules out every smaller cardinality.",
+      "definitions": "The comparison is between the candidate and the cardinality of the support of each feasible law.",
+      "dependencies": "The comparison is the ordinary order on natural numbers applied to the finite set cardinality.",
+      "hypotheses": "The antecedent requires the full feasible predicate, with no extra restriction on the signs of observation times.",
+      "nonvacuity": "The attainment clause supplies a feasible law, so the universal bound ranges over a nonempty class.",
+      "quantifiers": "All finite real supports and all real weight functions are quantified, with the same candidate fixed by the outer existence quantifier.",
+      "scope_and_credit": "This is the lower-bound half of Viren’s exact question. The separately posed sixteen-time threshold establishes feasibility and an upper bound.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "685b66180bf5b52554bfe85e81ea96aabcd19fdcd74fed533dd85f8fcf117781",
+  "repository": "lean4human/L4H-20261212-011022-1BBD-MinimumSupportForUniformAverageMixingOnTheEightVertexPath",
+  "reviewer_operation": "site-review-18HSL-VyLQ2s7k0DldXoNHZDnEuMF5hJi1nmD9Lie3Q",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section Seven, second item, and Section One, subsection One, determine the path, the time law, the mixing entries, the single law for all entries, and the exact cardinality question. Proposition Three dot Five explains finite atomic weights. The frozen clauses cover the path, the matrix entries, the support and its weights, entrywise uniformity, attainment and the universal lower bound. The companion threshold question and the next item on explicit densities have their own recorded targets.",
+  "source_digest": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874",
+  "target_id": "proposition"
+}
