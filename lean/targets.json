@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-011022-1BBD-MinimumSupportForUniformAverageMixingOnTheEightVertexPath",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the exact minimum number of distinct observation times in a finitely supported probability law that gives uniform average mixing on the eight-vertex path $P_8$. Uniform average mixing requires the same law to satisfy\n\n$$\\forall u,v\\in\\{0,\\ldots,7\\},\\qquad \\sum_{t\\in S} w(t)M(t)_{uv}=\\frac{1}{8}.$$\n\nGive a concrete integer $m$ and prove that an admissible law satisfying these equations has $|S|=m$. Prove that every admissible law satisfying the equations has $|S|\\ge m$.",
+          "title": "Minimum support size for uniform average mixing on the eight-vertex path",
+          "value": "The exact minimum measures how many distinct observation times are necessary to realize uniform average mixing simultaneously for every ordered vertex pair of the eight-vertex path."
+        },
+        "zh": {
+          "statement": "确定使八顶点路径 $P_8$ 达到均匀平均混合的有限支持概率分布所需的最少观测时刻数。均匀平均混合要求同一个分布满足\n\n$$\\forall u,v\\in\\{0,\\ldots,7\\},\\qquad \\sum_{t\\in S} w(t)M(t)_{uv}=\\frac{1}{8}.$$\n\n给出具体整数 $m$，证明存在满足这些等式的可行分布，其支持大小为 $|S|=m$。再证明每个满足这些等式的可行分布都有 $|S|\\ge m$。",
+          "title": "八顶点路径均匀平均混合的最小支持大小",
+          "value": "精确最小值刻画了八顶点路径上为所有有序顶点对同时实现均匀平均混合所必需的最少观测时刻数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shourya Viren"
+        ],
+        "locator": "Version two, Section Seven, second item, the question asking for the minimum support size on the eight-vertex path, page twelve.",
+        "path": "README.md",
+        "prior_credit": "Shourya Viren posed the minimum-support question and certified an admissible law on seventeen distinct positive rational times in Theorem One dot One and Appendix A. Trureturing proved that at most sixteen distinct positive real times suffice, giving the currently documented upper bound in these sources.",
+        "revision": "495f0c0658a10d6dded9ac323a401c53aa96711b",
+        "sha256": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874"
+      },
+      "state": "preparing",
+      "target_digest": "3ff2b23ce12ba7b804854ec2ab5b884b907bdd0b5672b32b646b04f67c37137d"
+    }
+  }
 }
