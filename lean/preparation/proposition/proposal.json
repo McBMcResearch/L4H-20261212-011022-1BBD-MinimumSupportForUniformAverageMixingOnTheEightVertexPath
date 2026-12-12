@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The path $P_8$ has vertex set $\\{0,\\ldots,7\\}$ and an edge exactly between consecutive vertices. Let $A$ be its adjacency matrix.",
+      "id": "path",
+      "lean_fragment": "  let adjacency : Matrix (Fin 8) (Fin 8) ℂ :=\n    Matrix.of fun u v =>\n      if u.val + 1 = v.val ∨ v.val + 1 = u.val then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At real time $t$, the mixing matrix is defined entrywise by\n\n$$M(t)_{uv}=\\left|\\bigl(\\exp(\\mathrm{i}tA)\\bigr)_{uv}\\right|^2.$$",
+      "id": "mixing-entry",
+      "lean_fragment": "        (∑ t ∈ support, weight t *\n          Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • adjacency) u v)) =\n          1 / 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "An admissible law has a nonempty finite support $S\\subset\\mathbb{R}$.",
+      "id": "support",
+      "lean_fragment": "  let feasible : Finset ℝ → (ℝ → ℝ) → Prop := fun support weight =>\n    support.Nonempty ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $t\\in S$ has weight $w(t)>0$ and $\\sum_{t\\in S}w(t)=1$. Thus $\\mu=\\sum_{t\\in S}w(t)\\,\\delta_t$, where $\\delta_t$ is the unit point mass at $t$.",
+      "id": "probability-weights",
+      "lean_fragment": "      (∀ t ∈ support, 0 < weight t) ∧\n      (∑ t ∈ support, weight t) = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine the exact minimum number of distinct observation times in a finitely supported probability law that gives uniform average mixing on the eight-vertex path $P_8$. Uniform average mixing requires the same law to satisfy\n\n$$\\forall u,v\\in\\{0,\\ldots,7\\},\\qquad \\sum_{t\\in S} w(t)M(t)_{uv}=\\frac{1}{8}.$$",
+      "id": "uniform-average",
+      "lean_fragment": "      ∀ u v : Fin 8,\n        (∑ t ∈ support, weight t *\n          Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • adjacency) u v)) =\n          1 / 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Give a concrete integer $m$ and prove that an admissible law satisfying these equations has $|S|=m$.",
+      "id": "attainment",
+      "lean_fragment": "  ∃ minimum : ℕ,\n    (∃ (support : Finset ℝ) (weight : ℝ → ℝ),\n      feasible support weight ∧ support.card = minimum)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that every admissible law satisfying the equations has $|S|\\ge m$.",
+      "id": "lower-bound",
+      "lean_fragment": "    ∀ (support : Finset ℝ) (weight : ℝ → ℝ),\n      feasible support weight → minimum ≤ support.card",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-495f0c0658a10d6dded9ac323a401c53aa96711b",
+  "reading": {
+    "en": {
+      "contribution": "The formulation asks for a concrete minimum. One finitely supported law must attain that cardinality, and every feasible law must have at least that many distinct times. The same law governs all ordered pairs of vertices.",
+      "credit": "Shourya Viren posed the minimum-support question in Section Seven and gave a seventeen-time certificate. Trureturing proved that at most sixteen positive times suffice, which gives an upper bound for the minimum.",
+      "motivation": "A probability law on observation times can make the averaged transition probabilities uniform on an eight-vertex path. The exact minimum support size measures how many distinct times such a law needs.",
+      "statement": "Determine the exact minimum number of distinct observation times in a finitely supported probability law that gives uniform average mixing on the eight-vertex path $P_8$. Uniform average mixing requires the same law to satisfy\n\n$$\\forall u,v\\in\\{0,\\ldots,7\\},\\qquad \\sum_{t\\in S} w(t)M(t)_{uv}=\\frac{1}{8}.$$\n\nGive a concrete integer $m$ and prove that an admissible law satisfying these equations has $|S|=m$. Prove that every admissible law satisfying the equations has $|S|\\ge m$.",
+      "title": "Minimum support size for uniform average mixing on the eight-vertex path"
+    },
+    "zh": {
+      "contribution": "题目要求给出具体最小值，构造支持大小达到该值的有限支持概率分布，并证明每个可行分布的支持至少这么大。同一个分布须同时适用于所有有序顶点对。",
+      "credit": "Shourya Viren 在第七节提出最小支持问题，并给出十七个时刻的证书。Trureturing 证明至多十六个正实数时刻已足够，从而给出最小值的上界。",
+      "motivation": "选择一组观测时刻及其概率权重，可以使八顶点路径的平均转移概率均匀。精确最小支持大小衡量实现这一性质至少需要多少个互异时刻。",
+      "statement": "确定使八顶点路径 $P_8$ 达到均匀平均混合的有限支持概率分布所需的最少观测时刻数。均匀平均混合要求同一个分布满足\n\n$$\\forall u,v\\in\\{0,\\ldots,7\\},\\qquad \\sum_{t\\in S} w(t)M(t)_{uv}=\\frac{1}{8}.$$\n\n给出具体整数 $m$，证明存在满足这些等式的可行分布，其支持大小为 $|S|=m$。再证明每个满足这些等式的可行分布都有 $|S|\\ge m$。",
+      "title": "八顶点路径均匀平均混合的最小支持大小"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-011022-1BBD-MinimumSupportForUniformAverageMixingOnTheEightVertexPath",
+  "review_scope": {
+    "boundary_cases": "The time domain includes zero and negative times. Feasible supports are nonempty, contain each time at most once, and must average the diagonal entries as well.",
+    "correspondence": {
+      "conclusion": "One natural cardinality must be attained by a feasible law. The same number is a lower bound on every feasible support size.",
+      "correspondence": "A finite set and a weight function describe the atomic law. The finite sums and the universal quantifier over ordered pairs express the paper’s matrix average entrywise.",
+      "definitions": "The fixed path has eight consecutive vertices, with entrywise mixing defined by the squared modulus of the corresponding entry of the complex walk exponential.",
+      "hypotheses": "An admissible time law has a nonempty finite set of real times, positive weights on that set, total mass one, and uniform averaged entries from the same weights.",
+      "reviewer": "site-review-18HSL-VyLQ2s7k0DldXoNHZDnEuMF5hJi1nmD9Lie3Q",
+      "scope": "The target covers the exact minimum for this fixed path. The manuscript requires a concrete value in the answer, and the Lean proposition checks attainment and the universal bound for the same candidate.",
+      "source_statement": "Viren’s Section Seven asks for the minimum support size on the path with eight vertices in the first half of the second item."
+    },
+    "dependencies": "The formal target imports Mathlib. The paper’s definitions explain the walk and the averaging, and its finite-certificate theorem documents feasibility.",
+    "domains": "Times and weights are real, the walk matrix entries live in the complex numbers, vertex labels run from zero to seven, and support cardinality is a natural number.",
+    "nonvacuity": "The paper constructs an admissible seventeen-time law. Attainment in the target requires a feasible law at the specified candidate, and the second conjunct tests minimality.",
+    "preparer": "site-publication-495f0c0658a10d6dded9ac323a401c53aa96711b",
+    "reviewer": "site-review-18HSL-VyLQ2s7k0DldXoNHZDnEuMF5hJi1nmD9Lie3Q",
+    "source_sha256": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874",
+    "target_digest": "3ff2b23ce12ba7b804854ec2ab5b884b907bdd0b5672b32b646b04f67c37137d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shourya Viren"
+    ],
+    "locator": "Version two, Section Seven, second item, the question asking for the minimum support size on the eight-vertex path, page twelve.",
+    "path": "README.md",
+    "prior_credit": "Shourya Viren posed the minimum-support question and certified an admissible law on seventeen distinct positive rational times in Theorem One dot One and Appendix A. Trureturing proved that at most sixteen distinct positive real times suffice, giving the currently documented upper bound in these sources.",
+    "revision": "495f0c0658a10d6dded9ac323a401c53aa96711b",
+    "sha256": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874"
+  },
+  "source_digest": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874",
+  "sources": {
+    "README.md": {
+      "sha256": "a9a9b561234c2b1b10d5f5ab0714438bc6380b2cb9f09f67d8cc2485513d0874"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let adjacency : Matrix (Fin 8) (Fin 8) ℂ :=\n    Matrix.of fun u v =>\n      if u.val + 1 = v.val ∨ v.val + 1 = u.val then 1 else 0\n  let feasible : Finset ℝ → (ℝ → ℝ) → Prop := fun support weight =>\n    support.Nonempty ∧\n      (∀ t ∈ support, 0 < weight t) ∧\n      (∑ t ∈ support, weight t) = 1 ∧\n      ∀ u v : Fin 8,\n        (∑ t ∈ support, weight t *\n          Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • adjacency) u v)) =\n          1 / 8\n  ∃ minimum : ℕ,\n    (∃ (support : Finset ℝ) (weight : ℝ → ℝ),\n      feasible support weight ∧ support.card = minimum) ∧\n    ∀ (support : Finset ℝ) (weight : ℝ → ℝ),\n      feasible support weight → minimum ≤ support.card\n",
+    "state": "preparing",
+    "target_digest": "3ff2b23ce12ba7b804854ec2ab5b884b907bdd0b5672b32b646b04f67c37137d"
+  },
+  "target_id": "proposition"
+}
